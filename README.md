@@ -18,34 +18,8 @@ Site de estudos que fiz para o projeto final de Desenvolvimento de Interfaces. �
 - Rodapé
 
 ## Prints
+<img width="1898" height="711" alt="image" src="https://github.com/user-attachments/assets/f80bf437-1d94-42d6-a0fd-99006f4ff20d" />
 
-Painel de acessibilidade com o modo escuro e a fonte maior:
-
-![Modo escuro](images/02_acessibilidade_escuro.png)
-
-Login:
-
-![Login](images/03_login.png)
-
-Carrossel:
-
-![Carrossel](images/04_carrossel.png)
-
-Cartões:
-
-![Cartões](images/05_cartoes.png)
-
-Pesquisa por abas:
-
-![Pesquisa](images/06_pesquisa_abas.png)
-
-Contato:
-
-![Contato](images/07_contato.png)
-
-Rodapé:
-
-![Rodapé](images/08_rodape.png)
 
 ## Acessibilidade
 
