@@ -2,11 +2,6 @@
 
 Site de estudos que fiz para o projeto final de Desenvolvimento de Interfaces. É feito só com HTML, CSS e JavaScript, sem framework.
 
-
-
-
-
-
 ## O que tem no site
 
 - Página de login (a validação funciona, mas o envio é só simulado, não tem servidor)
@@ -18,14 +13,20 @@ Site de estudos que fiz para o projeto final de Desenvolvimento de Interfaces. �
 - Rodapé
 
 ## Prints
+Parte final: 
 <img width="1898" height="711" alt="image" src="https://github.com/user-attachments/assets/f80bf437-1d94-42d6-a0fd-99006f4ff20d" />
-
+<img width="1919" height="893" alt="image" src="https://github.com/user-attachments/assets/41e672bb-5607-4c5f-a571-6d2c9223f7f5" />
+<img width="1915" height="939" alt="image" src="https://github.com/user-attachments/assets/7972740e-1daf-4d23-922a-67209c69d437" />
+<img width="1918" height="883" alt="image" src="https://github.com/user-attachments/assets/a6458904-9f10-4332-9bd2-bb6a946a2457" />
+Segunda parte: 
+<img width="1917" height="946" alt="image" src="https://github.com/user-attachments/assets/980a7419-1262-457d-a1a4-62c85f418f35" />
+<img width="1915" height="951" alt="image" src="https://github.com/user-attachments/assets/6628e3af-091c-430e-9ad5-0f6f6f93b5d6" />
+Rascunho:
+<img width="1908" height="935" alt="image" src="https://github.com/user-attachments/assets/ea81f442-ce54-43f2-8641-3e5b63b71064" />
 
 ## Acessibilidade
 
-Segui o WCAG 2.2 e calculei o contraste das cores nos três modos. Textos e botões passaram no nível AA ou AAA. A única coisa que ficou abaixo do recomendado foi a borda dos campos no modo claro, que pretendo escurecer depois.
-
-Também dá para usar o site só com o teclado, e o foco aparece com um contorno amarelo. Tem um link "Pular para o conteúdo" no começo da página.
+Segui o WCAG 2.2 e calculei o contraste das cores nos três modos. Textos e botões passaram no nível AA ou AAA. A única coisa que ficou abaixo do recomendado foi a borda dos campos no modo claro, que pretendo escurecer depois.2
 
 ## Cores
 
@@ -39,20 +40,12 @@ Usei azul como cor principal por ser associado a concentração e confiança. Os
 | Cartões | #F1F5F9 | #1E293B | #000000 |
 
 ## Arquivos
-
-```
 README.md
-images/       prints usados aqui
-site/
+images/
   index.html
   style.css
   script.js
-```
-
-## Como abrir
-
-Baixe ou clone o repositório e abra o arquivo `site/index.html` no navegador. Não precisa instalar nada.
 
 ## Autor
 
-[SEU NOME] - RA [SEU RA]
+João Victor Campião de Sá Queiroga
