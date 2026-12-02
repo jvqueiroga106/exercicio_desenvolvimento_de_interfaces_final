@@ -1,33 +1,152 @@
-const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], R=document.documentElement;
-const salvar=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}, ler=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
-// Acessibilidade
-let fs=+(ler('fs')||100);
-function aplicar(){R.style.setProperty('--fs',fs+'%')}
-if(ler('tema')==='escuro')R.dataset.tema='escuro';
-if(ler('contraste')==='sim'){R.dataset.contraste='sim';$('#contraste').setAttribute('aria-pressed','true')}
-aplicar();
-$('#abrirA11y').onclick=e=>{const p=$('#painelA11y');p.hidden=!p.hidden;e.target.setAttribute('aria-expanded',!p.hidden)};
-$('#tema').onclick=()=>{const e=R.dataset.tema==='escuro';e?delete R.dataset.tema:R.dataset.tema='escuro';salvar('tema',e?'claro':'escuro')};
-$('#maisFonte').onclick=()=>{fs=Math.min(150,fs+10);aplicar();salvar('fs',fs)};
-$('#menosFonte').onclick=()=>{fs=Math.max(80,fs-10);aplicar();salvar('fs',fs)};
-$('#contraste').onclick=e=>{const on=R.dataset.contraste!=='sim';on?R.dataset.contraste='sim':delete R.dataset.contraste;e.target.setAttribute('aria-pressed',on);salvar('contraste',on?'sim':'nao')};
-$('#resetA11y').onclick=()=>{fs=100;aplicar();delete R.dataset.tema;delete R.dataset.contraste;$('#contraste').setAttribute('aria-pressed','false');['tema','fs','contraste'].forEach(k=>salvar(k,''))};
-// Carrossel
-const sl=$$('.slide');let i=0;
-const mostrar=n=>{i=(n+sl.length)%sl.length;sl.forEach((s,k)=>s.classList.toggle('ativo',k===i))};
-$('#ant').onclick=()=>mostrar(i-1);$('#prox').onclick=()=>mostrar(i+1);
-// Abas + busca
-let cat='todos';
-function filtrar(){const q=$('#busca').value.toLowerCase();let n=0;
- $$('#lista li').forEach(li=>{const ok=(cat==='todos'||li.dataset.cat===cat)&&li.textContent.toLowerCase().includes(q);li.hidden=!ok;if(ok)n++});
- $('#vazio').hidden=n>0}
-$$('[role=tab]').forEach(t=>t.onclick=()=>{cat=t.dataset.cat;$$('[role=tab]').forEach(x=>x.setAttribute('aria-selected',x===t));filtrar()});
-$('#busca').oninput=filtrar;
-// Login
-$('#formLogin').onsubmit=e=>{e.preventDefault();const em=$('#email'),se=$('#senha');
- $('#erroEmail').textContent=em.validity.valid?'':'Informe um e-mail válido.';
- $('#erroSenha').textContent=se.validity.valid?'':'A senha precisa ter ao menos 6 caracteres.';
- $('#msgLogin').textContent=em.validity.valid&&se.validity.valid?'Login simulado com sucesso! (sem servidor)':''};
-// Contato
-$('#formContato').onsubmit=e=>{e.preventDefault();const ok=$$('#formContato [required]').every(c=>c.validity.valid);
- $('#msgContato').textContent=ok?'Mensagem enviada (simulação). Obrigado!':'Preencha todos os campos corretamente.'};
+// pega a página inteira (tag <html>) para trocar tema e contraste
+const pagina = document.documentElement;
+const painel = document.getElementById("painel");
+
+// ===== ACESSIBILIDADE =====
+// localStorage guarda as escolhas do usuário no navegador
+let tamanhoFonte = Number(localStorage.getItem("fonte")) || 100;
+pagina.style.fontSize = tamanhoFonte + "%";
+
+// ao abrir o site, usa o que estava guardado
+if (localStorage.getItem("tema") === "escuro") pagina.classList.add("escuro");
+if (localStorage.getItem("contraste") === "sim") pagina.classList.add("contraste");
+
+// abre e fecha o painel
+document.getElementById("botaoAcessibilidade").onclick = function () {
+  painel.hidden = !painel.hidden;
+};
+
+// modo claro/escuro: liga ou desliga a classe "escuro"
+document.getElementById("botaoTema").onclick = function () {
+  pagina.classList.toggle("escuro");
+  localStorage.setItem("tema", pagina.classList.contains("escuro") ? "escuro" : "claro");
+};
+
+// A+ aumenta a fonte (até 150%)
+document.getElementById("botaoMais").onclick = function () {
+  if (tamanhoFonte < 150) tamanhoFonte += 10;
+  pagina.style.fontSize = tamanhoFonte + "%";
+  localStorage.setItem("fonte", tamanhoFonte);
+};
+
+// A− diminui a fonte (até 80%)
+document.getElementById("botaoMenos").onclick = function () {
+  if (tamanhoFonte > 80) tamanhoFonte -= 10;
+  pagina.style.fontSize = tamanhoFonte + "%";
+  localStorage.setItem("fonte", tamanhoFonte);
+};
+
+// alto contraste: liga ou desliga a classe "contraste"
+document.getElementById("botaoContraste").onclick = function () {
+  pagina.classList.toggle("contraste");
+  localStorage.setItem("contraste", pagina.classList.contains("contraste") ? "sim" : "nao");
+};
+
+// restaurar padrão: volta tudo ao normal
+document.getElementById("botaoReset").onclick = function () {
+  tamanhoFonte = 100;
+  pagina.style.fontSize = "100%";
+  pagina.classList.remove("escuro", "contraste");
+  localStorage.clear();
+};
+
+// ===== CARROSSEL =====
+const slides = document.querySelectorAll(".slide");
+let slideAtual = 0;                       // 0 = primeiro slide
+
+function mostrarSlide(numero) {
+  // se passar do último, volta ao primeiro (e vice-versa)
+  if (numero < 0) numero = slides.length - 1;
+  if (numero >= slides.length) numero = 0;
+  slideAtual = numero;
+
+  // tira o "ativo" de todos e coloca só no slide atual
+  for (let i = 0; i < slides.length; i++) {
+    slides[i].classList.remove("ativo");
+  }
+  slides[slideAtual].classList.add("ativo");
+  document.getElementById("numeroSlide").textContent = (slideAtual + 1) + " de " + slides.length;
+}
+document.getElementById("botaoAnterior").onclick = function () { mostrarSlide(slideAtual - 1); };
+document.getElementById("botaoProximo").onclick = function () { mostrarSlide(slideAtual + 1); };
+
+// ===== PESQUISA COM ABAS =====
+let abaEscolhida = "todos";
+const itens = document.querySelectorAll("#lista li");
+const abas = document.querySelectorAll(".aba");
+
+function filtrar() {
+  const texto = document.getElementById("busca").value.toLowerCase();
+  let achados = 0;
+
+  for (let i = 0; i < itens.length; i++) {
+    // o item aparece se combina com a aba E com o texto digitado
+    const combinaAba = abaEscolhida === "todos" || itens[i].dataset.tipo === abaEscolhida;
+    const combinaTexto = itens[i].textContent.toLowerCase().includes(texto);
+    itens[i].hidden = !(combinaAba && combinaTexto);
+    if (combinaAba && combinaTexto) achados++;
+  }
+  // mostra "nenhum resultado" só se não achou nada
+  document.getElementById("semResultado").hidden = achados > 0;
+}
+
+for (let i = 0; i < abas.length; i++) {
+  abas[i].onclick = function () {
+    abaEscolhida = this.dataset.tipo;
+    for (let j = 0; j < abas.length; j++) abas[j].classList.remove("ativa");
+    this.classList.add("ativa");                       // marca a aba clicada
+    filtrar();
+  };
+}
+document.getElementById("busca").oninput = filtrar;    // filtra a cada letra
+
+// ===== LOGIN (simulado) =====
+document.getElementById("botaoEntrar").onclick = function () {
+  const email = document.getElementById("email").value;
+  const senha = document.getElementById("senha").value;
+  const mensagem = document.getElementById("mensagemLogin");
+
+  if (!email.includes("@")) {
+    mensagem.textContent = "Digite um e-mail válido.";
+  } else if (senha.length < 6) {
+    mensagem.textContent = "A senha precisa de pelo menos 6 caracteres.";
+  } else {
+    // usa o que vem antes do @ como nome
+    mensagem.textContent = "Bem-vindo(a), " + email.split("@")[0] + "! (login simulado)";
+  }
+};
+
+// ===== CONTATO =====
+const caixaMensagem = document.getElementById("mensagem");
+
+// conta as letras enquanto o usuário digita
+caixaMensagem.oninput = function () {
+  document.getElementById("contadorLetras").textContent = caixaMensagem.value.length + " / 200";
+};
+
+document.getElementById("botaoEnviar").onclick = function () {
+  const nome = document.getElementById("nome").value;
+  const email = document.getElementById("emailContato").value;
+  const texto = caixaMensagem.value;
+  const mensagem = document.getElementById("mensagemContato");
+
+  if (nome === "" || !email.includes("@") || texto === "") {
+    mensagem.textContent = "Preencha todos os campos corretamente.";
+  } else {
+    mensagem.textContent = "Mensagem enviada (simulação). Obrigado!";
+  }
+};
+
+// ===== RODAPÉ: ano automático =====
+document.getElementById("ano").textContent = new Date().getFullYear();
+
+// ===== BOTÃO VOLTAR AO TOPO =====
+const botaoTopo = document.getElementById("botaoTopo");
+
+// aparece só depois de rolar 300 pixels
+window.onscroll = function () {
+  botaoTopo.hidden = window.scrollY < 300;
+};
+botaoTopo.onclick = function () {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
