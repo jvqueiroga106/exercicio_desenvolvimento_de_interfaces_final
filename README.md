@@ -14,6 +14,8 @@ Site de estudos que fiz para o projeto final de Desenvolvimento de Interfaces. Ã
 
 ## Prints
 Parte final: 
+<img width="633" height="511" alt="image" src="https://github.com/user-attachments/assets/3ea1340c-f157-4e9f-8831-e74fbb2a92c0" />
+
 <img width="1898" height="711" alt="image" src="https://github.com/user-attachments/assets/f80bf437-1d94-42d6-a0fd-99006f4ff20d" />
 <img width="1919" height="893" alt="image" src="https://github.com/user-attachments/assets/41e672bb-5607-4c5f-a571-6d2c9223f7f5" />
 <img width="1915" height="939" alt="image" src="https://github.com/user-attachments/assets/7972740e-1daf-4d23-922a-67209c69d437" />
