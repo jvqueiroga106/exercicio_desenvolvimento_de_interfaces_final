@@ -2,7 +2,7 @@
 
 Site de estudos que fiz para o projeto final de Desenvolvimento de Interfaces. É feito só com HTML, CSS e JavaScript, sem framework.
 
-## O que tem no site
+## O que tem no site:
 
 - Página de login (a validação funciona, mas o envio é só simulado, não tem servidor)
 - Carrossel de imagens com botões de anterior e próximo
